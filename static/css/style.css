@@ -1,0 +1,23 @@
+body{
+    background-color:#121212;
+    color:white;
+}
+
+.card{
+    background-color:#1f1f1f;
+    border:1px solid #2E7D32;
+    border-radius:15px;
+}
+
+.btn-primary{
+    background-color:#2E7D32;
+    border:none;
+}
+
+.btn-primary:hover{
+    background-color:#1B5E20;
+}
+
+h1,h3{
+    color:#66BB6A;
+}
