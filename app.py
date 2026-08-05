@@ -12,9 +12,16 @@ with app.app_context():
     db.create_all()
 
 
-@app.route("/")
+@app.route("/",methods=["GET","POST"])
 def home():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+        user = User.query.filter_by(email=email).first()
+        if (user and user.password == password):
+            return redirect(url_for("dashboard"))
     return render_template("login.html")
+
 @app.route("/register",methods = ["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -27,6 +34,8 @@ def register():
         return redirect(url_for("home"))
     return render_template("register.html")
 
-
+@app.route("/dashboard")
+def dashboard():
+    return "<h1>Login Successful :)</h1>"
 if __name__ == "__main__":
     app.run(debug=True)
