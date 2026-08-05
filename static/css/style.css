@@ -4,7 +4,7 @@ body{
 }
 
 .card{
-    background-color:#1f1f1f;
+    background-color:#090909;
     border:1px solid #2E7D32;
     border-radius:15px;
 }
@@ -17,7 +17,15 @@ body{
 .btn-primary:hover{
     background-color:#1B5E20;
 }
-
+.resgister-text{
+    color:#affaaf;
+}
 h1,h3{
     color:#66BB6A;
+}
+.card p{
+    color: white;
+}
+.text_l{
+    color: white;
 }
