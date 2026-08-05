@@ -1,5 +1,5 @@
-from flask import Flask, render_template
-from models import db
+from flask import Flask, render_template, request, redirect, url_for
+from models import db,User
 
 app = Flask(__name__)
 
@@ -15,8 +15,16 @@ with app.app_context():
 @app.route("/")
 def home():
     return render_template("login.html")
-@app.route("/register")
+@app.route("/register",methods = ["GET", "POST"])
 def register():
+    if request.method == "POST":
+        name = request.form["name"]
+        email = request.form["email"]
+        password = request.form["password"]
+        new_user = User(name = name, email = email, password = password)
+        db.session.add(new_user)
+        db.session.commit()
+        return redirect(url_for("home"))
     return render_template("register.html")
 
 
