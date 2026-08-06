@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Trek</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container mt-3">
+
+    <h1 class="text-center">
+        Trekking Management
+    </h1>
+
+    <div class="card p-4 mt-5">
+
+        <h3 class="text-center">
+            Add Trek
+        </h3>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label>Trek Name</label>
+
+                <input
+                type="text"
+                name="trek_name"
+                class="form-control"
+                placeholder="Enter The Name Of The Trek"
+                required>
+            </div>
+            <div class="mb-3">
+                <label>Location</label>
+
+                <input
+                type="text"
+                name="location"
+                class="form-control"
+                placeholder="Enter The Location"
+                required>
+            </div>
+            <div class="mb-3">
+                <label>Duration</label>
+
+                <input
+                type="number"
+                name="duration"
+                class="form-control"
+                placeholder="Enter The Duration In Days"
+                required>
+            </div>
+            <div class="mb-3">
+                <label>Available Slots</label>
+
+                <input
+                type="number"
+                name="available_slots"
+                class="form-control"
+                placeholder="Enter The Available Slots"
+                required>
+            </div>
+            <div class="mb-3">
+
+                <label>Difficulty</label>
+
+                <select
+                name="difficulty"
+                class="form-select"
+                required>
+
+                <option value="">Select Difficulty</option>
+
+                <option value="Easy">Easy</option>
+
+                <option value="Moderate">Moderate</option>
+
+                <option value="Hard">Hard</option>
+
+                </select>
+
+            </div>
+            <div class="mb-3">
+
+                <label>Status</label>
+
+                <select
+                name="status"
+                class="form-select"
+                required>
+
+                <option value="">Select Status</option>
+
+                <option value="Open">Open</option>
+
+                <option value="Closed">Closed</option>
+
+                <option value="Completed">Completed</option>
+
+                </select>
+
+            </div>
+            <div class="mb-3">
+                <label>Start Date</label>
+
+                <input
+                type="date"
+                name="start_date"
+                class="form-control"
+                placeholder="Enter The Start Date"
+                required>
+            </div>
+            <div class="mb-3">
+                <label>End Date</label>
+
+                <input
+                type="date"
+                name="end_date"
+                class="form-control"
+                placeholder="Enter The End Date"
+                required>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

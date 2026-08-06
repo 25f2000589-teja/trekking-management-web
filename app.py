@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from models import db,User
+from models import db,User,Trek
 
 app = Flask(__name__)
 
@@ -37,5 +37,38 @@ def register():
 @app.route("/dashboard")
 def dashboard():
     return "<h1>Login Successful :)</h1>"
+
+@app.route("/add_trek", methods=["GET", "POST"])
+def add_trek():
+
+    if request.method == "POST":
+
+        trek_name = request.form["trek_name"]
+        location = request.form["location"]
+        difficulty = request.form["difficulty"]
+        duration = request.form["duration"]
+        available_slots = request.form["available_slots"]
+        status = request.form["status"]
+        start_date = request.form["start_date"]
+        end_date = request.form["end_date"]
+
+        new_trek = Trek(
+            trek_name=trek_name,
+            location=location,
+            difficulty=difficulty,
+            duration=duration,
+            available_slots=available_slots,
+            status=status,
+            start_date=start_date,
+            end_date=end_date
+        )
+
+        db.session.add(new_trek)
+        db.session.commit()
+
+        return redirect(url_for("add_trek"))
+
+    return render_template("add_trek.html")
+
 if __name__ == "__main__":
     app.run(debug=True)
