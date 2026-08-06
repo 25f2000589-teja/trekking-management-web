@@ -36,8 +36,7 @@ def register():
 
 @app.route("/dashboard")
 def dashboard():
-    return "<h1>Login Successful :)</h1>"
-
+    return render_template("dashboard.html")
 @app.route("/add_trek", methods=["GET", "POST"])
 def add_trek():
 
