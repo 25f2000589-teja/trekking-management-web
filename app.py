@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session
-from models import db,User,Trek
+from models import db,User,Trek,Booking
 
 app = Flask(__name__)
 app.secret_key = "trek_secret_key"
@@ -98,5 +98,32 @@ def treks():
         "treks.html",
         treks=all_treks
     )
+@app.route("/book/<int:trek_id>")
+def book_trek(trek_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    if trek.status != "Open":
+        return "This trek is not available for booking."
+
+    if trek.available_slots <= 0:
+        return "Sorry, this trek is full."
+
+    booking = Booking(
+        user_id=session["user_id"],
+        trek_id=trek.id,
+        booking_date="2026-08-07",
+        status="Booked"
+    )
+
+    trek.available_slots -= 1
+
+    db.session.add(booking)
+    db.session.commit()
+
+    return redirect(url_for("treks"))
 if __name__ == "__main__":
     app.run(debug=True)
