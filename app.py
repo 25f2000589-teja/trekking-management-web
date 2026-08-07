@@ -10,18 +10,40 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 
 with app.app_context():
-    db.create_all()
 
+    admin = User.query.filter_by(email="admin@trekking.com").first()
 
-@app.route("/",methods=["GET","POST"])
+    if not admin:
+        admin = User(
+            name="Admin",
+            email="admin@trekking.com",
+            password="admin123",
+            role="Admin"
+        )
+
+        db.session.add(admin)
+        db.session.commit()
+
+@app.route("/", methods=["GET", "POST"])
 def home():
+
     if request.method == "POST":
+
         email = request.form["email"]
         password = request.form["password"]
+
         user = User.query.filter_by(email=email).first()
-        if (user and user.password == password):
+
+        if user and user.password == password:
+
             session["user_id"] = user.id
+            session["role"] = user.role
+
+            if user.role == "Admin":
+                return redirect(url_for("admin_dashboard"))
+
             return redirect(url_for("dashboard"))
+
     return render_template("login.html")
 
 @app.route("/register",methods = ["GET", "POST"])
@@ -38,6 +60,13 @@ def register():
 
 @app.route("/dashboard")
 def dashboard():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") == "Admin":
+        return redirect(url_for("admin_dashboard"))
+
     return render_template("dashboard.html")
 @app.route("/add_trek", methods=["GET", "POST"])
 def add_trek():
@@ -171,6 +200,17 @@ def cancel_booking(booking_id):
         db.session.commit()
 
     return redirect(url_for("my_bookings"))
+
+@app.route("/admin_dashboard")
+def admin_dashboard():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    return render_template("admin_dashboard.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
