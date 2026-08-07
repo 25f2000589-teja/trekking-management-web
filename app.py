@@ -125,5 +125,44 @@ def book_trek(trek_id):
     db.session.commit()
 
     return redirect(url_for("treks"))
+@app.route("/my_bookings")
+def my_bookings():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    user_bookings = Booking.query.filter_by(
+        user_id=session["user_id"]
+    ).all()
+
+    return render_template(
+        "my_bookings.html",
+        bookings=user_bookings
+    )
+@app.route("/cancel_booking/<int:booking_id>")
+def cancel_booking(booking_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    booking = Booking.query.get_or_404(booking_id)
+
+    # Make sure the user can cancel only their own booking
+    if booking.user_id != session["user_id"]:
+        return "You are not allowed to cancel this booking."
+
+    if booking.status == "Booked":
+
+        booking.status = "Cancelled"
+
+        trek = Trek.query.get(booking.trek_id)
+
+        if trek:
+            trek.available_slots += 1
+
+        db.session.commit()
+
+    return redirect(url_for("my_bookings"))
+
 if __name__ == "__main__":
     app.run(debug=True)
