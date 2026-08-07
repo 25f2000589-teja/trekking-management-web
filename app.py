@@ -106,6 +106,15 @@ def book_trek(trek_id):
 
     trek = Trek.query.get_or_404(trek_id)
 
+    existing_booking = Booking.query.filter_by(
+        user_id=session["user_id"],
+        trek_id=trek.id,
+        status="Booked"
+    ).first()
+
+    if existing_booking:
+        return "You have already booked this trek."
+
     if trek.status != "Open":
         return "This trek is not available for booking."
 
@@ -147,7 +156,6 @@ def cancel_booking(booking_id):
 
     booking = Booking.query.get_or_404(booking_id)
 
-    # Make sure the user can cancel only their own booking
     if booking.user_id != session["user_id"]:
         return "You are not allowed to cancel this booking."
 
