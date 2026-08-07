@@ -20,7 +20,41 @@
     <h1 class="text-center">
         Available Treks
     </h1>
+    <form method="GET" class="row g-3 mt-4">
+        <div class="col-md-5">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by trek name or location">
+        </div>
 
+        <div class="col-md-3">
+
+            <select name="difficulty" class="form-select">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+                <option value="Completed">Completed</option>
+            </select>
+        </div>
+
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-success">
+                Search
+            </button>
+        </div>
+
+    </form>
     {% for trek in treks %}
 
     <div class="card p-4 mt-4">

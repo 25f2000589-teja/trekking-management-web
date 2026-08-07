@@ -71,8 +71,30 @@ def add_trek():
 
 @app.route("/treks")
 def treks():
-    all_treks = Trek.query.all()
-    return render_template("treks.html", treks=all_treks)
 
+    search = request.args.get("search", "")
+    difficulty = request.args.get("difficulty", "")
+    status = request.args.get("status", "")
+
+    query = Trek.query
+
+    if search:
+        query = query.filter(
+            (Trek.trek_name.ilike(f"%{search}%")) |
+            (Trek.location.ilike(f"%{search}%"))
+        )
+
+    if difficulty:
+        query = query.filter_by(difficulty=difficulty)
+
+    if status:
+        query = query.filter_by(status=status)
+
+    all_treks = query.all()
+
+    return render_template(
+        "treks.html",
+        treks=all_treks
+    )
 if __name__ == "__main__":
     app.run(debug=True)
