@@ -69,5 +69,10 @@ def add_trek():
 
     return render_template("add_trek.html")
 
+@app.route("/treks")
+def treks():
+    all_treks = Trek.query.all()
+    return render_template("treks.html", treks=all_treks)
+
 if __name__ == "__main__":
     app.run(debug=True)
