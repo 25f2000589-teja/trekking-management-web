@@ -18,3 +18,11 @@ class Trek(db.Model):
     status = db.Column(db.String(20), nullable=False)
     start_date = db.Column(db.String(20), nullable=False)
     end_date = db.Column(db.String(20), nullable=False)
+class Booking(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(db.Integer, nullable=False)
+    trek_id = db.Column(db.Integer, nullable=False)
+
+    booking_date = db.Column(db.String(20), nullable=False)
+    status = db.Column(db.String(20), nullable=False)
