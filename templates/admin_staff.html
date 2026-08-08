@@ -51,6 +51,14 @@
                 </a>
             {% endif %}
         </p>
+        <p>
+            {% if staff.status == "Blacklisted" %}
+                <a href="/admin/unblacklist_staff/{{ staff.id }}"
+                   class="btn btn-danger">
+                    UnBlacklist
+                </a>
+            {% endif %}
+        </p>
     </div>
 
     {% endfor %}
