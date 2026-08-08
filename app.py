@@ -322,9 +322,11 @@ def admin_staff():
     if session.get("role") != "Admin":
         return "Access Denied"
 
-    staff_members = Staff.query.all()
+    pending_staff = Staff.query.filter_by(status="Pending").all()
 
-    return render_template("admin_staff.html", staff_members=staff_members)
+    staff_members = Staff.query.filter_by(status="Approved").all()
+
+    return render_template("admin_staff.html",treks=treks,pending_staff=pending_staff,staff_members=staff_members)
 
 @app.route("/admin/approve_staff/<int:staff_id>")
 def approve_staff(staff_id):
@@ -408,7 +410,8 @@ def staff_register():
             name=name,
             email=email,
             password=password,
-            contact=contact
+            contact=contact,
+            status = "Pending"
         )
 
         db.session.add(new_staff)
@@ -435,5 +438,23 @@ def staff_dashboard():
 
     return render_template("staff_dashboard.html", staff=staff, assigned_treks=assigned_treks)
 
+@app.route("/admin/assign_staff/<int:trek_id>", methods=["POST"])
+def assign_staff(trek_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    staff_id = request.form["staff_id"]
+
+    trek.assigned_staff_id = int(staff_id)
+
+    db.session.commit()
+
+    return redirect(url_for("admin_treks"))
 if __name__ == "__main__":
     app.run(debug=True)

@@ -56,6 +56,58 @@
             class="btn btn-danger">
                 Delete
             </a>
+
+            {% if trek.assigned_staff_id %}
+    <p class="mt-2">
+        <strong>Assigned Staff:</strong>
+
+        {% for staff in staff_members %}
+            {% if staff.id == trek.assigned_staff_id %}
+                {{ staff.name }} (ID: {{ staff.id }})
+            {% endif %}
+        {% endfor %}
+    </p>
+{% else %}
+    <p class="text-muted mt-2">
+        No staff assigned
+    </p>
+{% endif %}
+
+<form method="POST"
+      action="{{ url_for('assign_staff', trek_id=trek.id) }}"
+      class="mt-2">
+
+    <label class="form-label">
+        Assign / Change Staff
+    </label>
+
+    <select name="staff_id"
+            class="form-select"
+            required>
+
+        <option value="">
+            Select Staff
+        </option>
+
+        {% for staff in staff_members %}
+            <option value="{{ staff.id }}"
+                {% if trek.assigned_staff_id == staff.id %}
+                    selected
+                {% endif %}>
+
+                {{ staff.name }} (ID: {{ staff.id }})
+
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <button type="submit"
+            class="btn btn-primary mt-2">
+        Assign Staff
+    </button>
+
+</form>
         </div>
 
         <a href="/admin_dashboard" class="btn btn-secondary mt-4">

@@ -63,6 +63,36 @@
 
     {% endfor %}
 
+    <h3>Pending Staff</h3>
+
+{% for staff in pending_staff %}
+
+<div class="card p-3 mt-3">
+
+    <h5>{{ staff.name }}</h5>
+
+    <p>Email: {{ staff.email }}</p>
+    <p>Contact: {{ staff.contact }}</p>
+    <p>Status: {{ staff.status }}</p>
+
+    <a href="/admin/approve_staff/{{ staff.id }}"
+       class="btn btn-success">
+        Approve
+    </a>
+
+    <a href="/admin/blacklist_staff/{{ staff.id }}"
+       class="btn btn-danger">
+        Blacklist
+    </a>
+
+</div>
+
+{% else %}
+
+<p>No pending staff registrations.</p>
+
+{% endfor %}
+
     <a href="/admin_dashboard" class="btn btn-secondary mt-4">
         Back to Dashboard
     </a>
