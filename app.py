@@ -307,6 +307,23 @@ def admin_staff():
 
     return render_template("admin_staff.html", staff_members=staff_members)
 
+@app.route("/admin/approve_staff/<int:staff_id>")
+def approve_staff(staff_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    staff = Staff.query.get_or_404(staff_id)
+
+    staff.status = "Approved"
+
+    db.session.commit()
+
+    return redirect(url_for("admin_staff"))
+
 @app.route("/admin/blacklist_user/<int:user_id>")
 def blacklist_user(user_id):
 

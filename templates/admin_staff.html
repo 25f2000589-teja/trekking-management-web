@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Manage Staff</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <h1 class="text-center">
+        Manage Staff
+    </h1>
+
+    {% for staff in staff_members %}
+
+    <div class="card p-3 mt-3">
+
+        <h5>{{ staff.name }}</h5>
+
+        <p>Staff ID: {{ staff.id }}</p>
+
+        <p>Email: {{ staff.email }}</p>
+
+        <p>Contact: {{ staff.contact }}</p>
+
+        <p>Status: {{ staff.status }}</p>
+        {% if staff.status == "Pending" %}
+
+            <a href="/admin/approve_staff/{{ staff.id }}"
+            class="btn btn-success">
+                Approve
+            </a>
+
+        {% endif %}
+    </div>
+
+    {% endfor %}
+
+    <a href="/admin_dashboard" class="btn btn-secondary mt-4">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>
