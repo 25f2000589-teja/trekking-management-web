@@ -415,5 +415,18 @@ def staff_register():
 
     return render_template("staff_register.html")
 
+@app.route("/staff_dashboard")
+def staff_dashboard():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Staff":
+        return "Access Denied"
+
+    staff = Staff.query.get_or_404(session["user_id"])
+
+    return render_template("staff_dashboard.html", staff=staff)
+
 if __name__ == "__main__":
     app.run(debug=True)
