@@ -70,6 +70,11 @@ def dashboard():
     return render_template("dashboard.html")
 @app.route("/add_trek", methods=["GET", "POST"])
 def add_trek():
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
 
     if request.method == "POST":
 
@@ -96,7 +101,7 @@ def add_trek():
         db.session.add(new_trek)
         db.session.commit()
 
-        return redirect(url_for("add_trek"))
+        return redirect(url_for("admin_treks"))
 
     return render_template("add_trek.html")
 
@@ -211,6 +216,84 @@ def admin_dashboard():
         return "Access Denied"
 
     return render_template("admin_dashboard.html")
+
+@app.route("/admin/treks")
+def admin_treks():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    treks = Trek.query.all()
+
+    return render_template("admin_treks.html", treks=treks)
+
+@app.route("/admin/delete_trek/<int:trek_id>")
+def delete_trek(trek_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    db.session.delete(trek)
+    db.session.commit()
+
+    return redirect(url_for("admin_treks"))
+
+@app.route("/admin/edit_trek/<int:trek_id>", methods=["GET", "POST"])
+def edit_trek(trek_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    if request.method == "POST":
+
+        trek.trek_name = request.form["trek_name"]
+        trek.location = request.form["location"]
+        trek.difficulty = request.form["difficulty"]
+        trek.duration = request.form["duration"]
+        trek.available_slots = request.form["available_slots"]
+        trek.status = request.form["status"]
+        trek.start_date = request.form["start_date"]
+        trek.end_date = request.form["end_date"]
+
+        db.session.commit()
+
+        return redirect(url_for("admin_treks"))
+
+    return render_template("edit_trek.html", trek=trek)
+
+@app.route("/admin/users")
+def admin_users():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    search = request.args.get("search", "")
+
+    if search:
+        users = User.query.filter(
+            User.role != "Admin",
+            (User.name.ilike(f"%{search}%")) |
+            (User.id == search)
+        ).all()
+    else:
+        users = User.query.filter(User.role != "Admin").all()
+    return render_template("admin_users.html", users=users)
 
 if __name__ == "__main__":
     app.run(debug=True)
