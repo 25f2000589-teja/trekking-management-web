@@ -15,27 +15,90 @@
 
 <body>
 
-<div class="container mt-5">
+    <div class="container mt-5">
 
-    <h1 class="text-center">
-        Trekking Management
-    </h1>
+        <h1 class="text-center">
+            Trekking Management
+        </h1>
 
-    <div class="card p-4 mt-5">
+        <div class="card p-4 mt-5">
 
-        <h2>Welcome, {{ staff.name }}!</h2>
+            <h2>Welcome, {{ staff.name }}!</h2>
 
-        <p>Staff ID: {{ staff.id }}</p>
+            <p>Staff ID: {{ staff.id }}</p>
 
-        <p>Email: {{ staff.email }}</p>
+            <p>Email: {{ staff.email }}</p>
 
-        <p>Contact: {{ staff.contact }}</p>
+            <p>Contact: {{ staff.contact }}</p>
 
-        <p>Status: {{ staff.status }}</p>
+            <p>Status: {{ staff.status }}</p>
+
+        </div>
+        <hr>
+
+            <h3 class="mt-4">My Assigned Treks</h3>
+
+            {% if assigned_treks %}
+
+                {% for trek in assigned_treks %}
+
+                <div class="card p-3 mb-3">
+
+                    <h5>{{ trek.trek_name }}</h5>
+
+                    <p>Location: {{ trek.location }}</p>
+                    <p>Difficulty: {{ trek.difficulty }}</p>
+                    <p>Available Slots: {{ trek.available_slots }}</p>
+                    <p>Status: {{ trek.status }}</p>
+
+                </div>
+
+            {% endfor %}
+
+            {% else %}
+
+                <p class="text-muted">
+                    You haven't chosen a trek yet.
+                </p>
+
+            {% endif %}
+
+
+        <hr>
+
+        <h3 class="mt-4">Available Treks</h3>
+
+        {% if available_treks %}
+
+            {% for trek in available_treks %}
+
+                <div class="card p-3 mb-3">
+
+                    <h5>{{ trek.trek_name }}</h5>
+
+                    <p>Location: {{ trek.location }}</p>
+                    <p>Difficulty: {{ trek.difficulty }}</p>
+                    <p>Available Slots: {{ trek.available_slots }}</p>
+                    <p>Status: {{ trek.status }}</p>
+
+                    <a href="{{ url_for('choose_trek', trek_id=trek.id) }}"
+                    class="btn btn-success">
+                        Choose This Trek
+                    </a>
+
+            </div>
+
+        {% endfor %}
+
+        {% else %}
+
+            <p class="text-muted">
+                No treks are currently available.
+            </p>
+
+        {% endif %}
 
     </div>
-
-</div>
 
 </body>
 

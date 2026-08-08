@@ -21,6 +21,7 @@ class Trek(db.Model):
     status = db.Column(db.String(20), nullable=False)
     start_date = db.Column(db.String(20), nullable=False)
     end_date = db.Column(db.String(20), nullable=False)
+    assigned_staff_id = db.Column(db.Integer, nullable=True)
 
 class Booking(db.Model):
     id = db.Column(db.Integer, primary_key=True)
