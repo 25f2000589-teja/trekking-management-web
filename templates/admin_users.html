@@ -56,13 +56,21 @@
         <p>
             Satus: {{ user.status }}
         </p>
-        <p>
+        {% if user.status == "Blacklisted" %}
 
-            <a href="/admin/blacklist_user/{{ user.id }}"
-            class="btn btn-danger">
-                Blacklist
-        </a>
-    </p> 
+    <a href="{{ url_for('unblacklist_user', user_id=user.id) }}"
+       class="btn btn-success">
+        Unblacklist
+    </a>
+
+{% else %}
+
+    <a href="{{ url_for('blacklist_user', user_id=user.id) }}"
+       class="btn btn-danger">
+        Blacklist
+    </a>
+
+{% endif %}
     
     </div>
     

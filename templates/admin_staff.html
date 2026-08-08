@@ -75,15 +75,33 @@
     <p>Contact: {{ staff.contact }}</p>
     <p>Status: {{ staff.status }}</p>
 
-    <a href="/admin/approve_staff/{{ staff.id }}"
+    {% if staff.status == "Pending" %}
+
+    <a href="{{ url_for('approve_staff', staff_id=staff.id) }}"
        class="btn btn-success">
         Approve
     </a>
 
-    <a href="/admin/blacklist_staff/{{ staff.id }}"
+    <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
        class="btn btn-danger">
         Blacklist
     </a>
+
+{% elif staff.status == "Blacklisted" %}
+
+    <a href="{{ url_for('unblacklist_staff', staff_id=staff.id) }}"
+       class="btn btn-success">
+        Unblacklist
+    </a>
+
+{% elif staff.status == "Approved" %}
+
+    <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
+       class="btn btn-danger">
+        Blacklist
+    </a>
+
+{% endif %}
 
 </div>
 

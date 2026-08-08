@@ -326,7 +326,7 @@ def admin_staff():
 
     pending_staff = Staff.query.filter_by(status="Pending").all()
 
-    staff_members = Staff.query.filter_by(status="Approved").all()
+    staff_members = Staff.query.all()
 
     return render_template("admin_staff.html",treks=treks,pending_staff=pending_staff,staff_members=staff_members)
 
@@ -366,34 +366,27 @@ def blacklist_staff(staff_id):
 
 @app.route("/admin/unblacklist_staff/<int:staff_id>")
 def unblacklist_staff(staff_id):
-
-    if "user_id" not in session:
-        return redirect(url_for("home"))
-
-    if session.get("role") != "Admin":
-        return "Access Denied"
-
     staff = Staff.query.get_or_404(staff_id)
 
     staff.status = "Approved"
-
     db.session.commit()
 
     return redirect(url_for("admin_staff"))
 
 @app.route("/admin/blacklist_user/<int:user_id>")
 def blacklist_user(user_id):
-
-    if "user_id" not in session:
-        return redirect(url_for("home"))
-
-    if session.get("role") != "Admin":
-        return "Access Denied"
-
     user = User.query.get_or_404(user_id)
 
     user.status = "Blacklisted"
+    db.session.commit()
 
+    return redirect(url_for("admin_users"))
+
+@app.route("/admin/unblacklist_user/<int:user_id>")
+def unblacklist_user(user_id):
+    user = User.query.get_or_404(user_id)
+
+    user.status = "Active"
     db.session.commit()
 
     return redirect(url_for("admin_users"))
