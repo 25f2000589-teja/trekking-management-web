@@ -429,36 +429,11 @@ def staff_dashboard():
 
     staff = Staff.query.get_or_404(session["user_id"])
 
-    available_treks = Trek.query.filter(
-        Trek.assigned_staff_id.is_(None)
-    ).all()
-
     assigned_treks = Trek.query.filter_by(
         assigned_staff_id=staff.id
     ).all()
 
-    return render_template("staff_dashboard.html", staff=staff, available_treks=available_treks, assigned_treks=assigned_treks)
-
-@app.route("/staff/choose_trek/<int:trek_id>")
-def choose_trek(trek_id):
-
-    if "user_id" not in session:
-        return redirect(url_for("home"))
-
-    if session.get("role") != "Staff":
-        return "Access Denied"
-
-    trek = Trek.query.get_or_404(trek_id)
-
-    # Don't allow another staff member to take the trek
-    if trek.assigned_staff_id is not None:
-        return "This trek has already been assigned."
-
-    trek.assigned_staff_id = session["user_id"]
-
-    db.session.commit()
-
-    return redirect(url_for("staff_dashboard"))
+    return render_template("staff_dashboard.html", staff=staff, assigned_treks=assigned_treks)
 
 if __name__ == "__main__":
     app.run(debug=True)

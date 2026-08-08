@@ -66,37 +66,7 @@
 
         <hr>
 
-        <h3 class="mt-4">Available Treks</h3>
-
-        {% if available_treks %}
-
-            {% for trek in available_treks %}
-
-                <div class="card p-3 mb-3">
-
-                    <h5>{{ trek.trek_name }}</h5>
-
-                    <p>Location: {{ trek.location }}</p>
-                    <p>Difficulty: {{ trek.difficulty }}</p>
-                    <p>Available Slots: {{ trek.available_slots }}</p>
-                    <p>Status: {{ trek.status }}</p>
-
-                    <a href="{{ url_for('choose_trek', trek_id=trek.id) }}"
-                    class="btn btn-success">
-                        Choose This Trek
-                    </a>
-
-            </div>
-
-        {% endfor %}
-
-        {% else %}
-
-            <p class="text-muted">
-                No treks are currently available.
-            </p>
-
-        {% endif %}
+        
 
     </div>
 
