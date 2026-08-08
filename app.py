@@ -52,10 +52,10 @@ def home():
         if staff and staff.password == password:
 
             if staff.status == "Pending":
-                return "Your account is waiting for Admin approval."
+                return render_template("staff_pending.html")
 
             if staff.status == "Blacklisted":
-                return "Your account has been blacklisted."
+                return render_template("staff_blacklisted.html")
 
             session["user_id"] = staff.id
             session["role"] = "Staff"
