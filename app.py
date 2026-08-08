@@ -324,6 +324,23 @@ def approve_staff(staff_id):
 
     return redirect(url_for("admin_staff"))
 
+@app.route("/admin/blacklist_staff/<int:staff_id>")
+def blacklist_staff(staff_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    staff = Staff.query.get_or_404(staff_id)
+
+    staff.status = "Blacklisted"
+
+    db.session.commit()
+
+    return redirect(url_for("admin_staff"))
+
 @app.route("/admin/blacklist_user/<int:user_id>")
 def blacklist_user(user_id):
 

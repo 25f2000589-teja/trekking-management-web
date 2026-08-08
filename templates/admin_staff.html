@@ -34,14 +34,23 @@
         <p>Contact: {{ staff.contact }}</p>
 
         <p>Status: {{ staff.status }}</p>
-        {% if staff.status == "Pending" %}
+        <p>
+            {% if staff.status == "Pending" %}
 
-            <a href="/admin/approve_staff/{{ staff.id }}"
-            class="btn btn-success">
-                Approve
-            </a>
-
-        {% endif %}
+                <a href="/admin/approve_staff/{{ staff.id }}"
+                class="btn btn-success">
+                    Approve
+                </a>
+            {% endif %}
+        </p>
+        <p>
+            {% if staff.status != "Blacklisted" %}
+                <a href="/admin/blacklist_staff/{{ staff.id }}"
+                   class="btn btn-danger">
+                    Blacklist
+                </a>
+            {% endif %}
+        </p>
     </div>
 
     {% endfor %}
