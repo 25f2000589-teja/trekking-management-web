@@ -246,7 +246,9 @@ def admin_treks():
 
     treks = Trek.query.all()
 
-    return render_template("admin_treks.html", treks=treks)
+    staff_members = Staff.query.filter_by(status="Approved").all()
+
+    return render_template("admin_treks.html",treks=treks,staff_members=staff_members)
 
 @app.route("/admin/delete_trek/<int:trek_id>")
 def delete_trek(trek_id):
