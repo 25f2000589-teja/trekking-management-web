@@ -63,6 +63,9 @@ def home():
             return redirect(url_for("staff_dashboard"))
 
     return render_template("login.html")
+@app.route("/register_choice")
+def register_choice():
+    return render_template("register_choice.html")
 
 @app.route("/register",methods = ["GET", "POST"])
 def register():
