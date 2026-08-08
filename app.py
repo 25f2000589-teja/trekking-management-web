@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session
-from models import db,User,Trek,Booking
+from models import db,User,Trek,Booking,Staff
 
 app = Flask(__name__)
 app.secret_key = "trek_secret_key"
@@ -68,6 +68,7 @@ def dashboard():
         return redirect(url_for("admin_dashboard"))
 
     return render_template("dashboard.html")
+
 @app.route("/add_trek", methods=["GET", "POST"])
 def add_trek():
     if "user_id" not in session:
@@ -128,10 +129,8 @@ def treks():
 
     all_treks = query.all()
 
-    return render_template(
-        "treks.html",
-        treks=all_treks
-    )
+    return render_template("treks.html",treks=all_treks)
+
 @app.route("/book/<int:trek_id>")
 def book_trek(trek_id):
 
@@ -294,6 +293,60 @@ def admin_users():
     else:
         users = User.query.filter(User.role != "Admin").all()
     return render_template("admin_users.html", users=users)
+
+@app.route("/admin/staff")
+def admin_staff():
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    staff_members = Staff.query.all()
+
+    return render_template("admin_staff.html", staff_members=staff_members)
+
+@app.route("/admin/blacklist_user/<int:user_id>")
+def blacklist_user(user_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Admin":
+        return "Access Denied"
+
+    user = User.query.get_or_404(user_id)
+
+    user.status = "Blacklisted"
+
+    db.session.commit()
+
+    return redirect(url_for("admin_users"))
+
+@app.route("/staff_register", methods=["GET", "POST"])
+def staff_register():
+
+    if request.method == "POST":
+
+        name = request.form["name"]
+        email = request.form["email"]
+        password = request.form["password"]
+        contact = request.form["contact"]
+
+        new_staff = Staff(
+            name=name,
+            email=email,
+            password=password,
+            contact=contact
+        )
+
+        db.session.add(new_staff)
+        db.session.commit()
+
+        return redirect(url_for("home"))
+
+    return render_template("staff_register.html")
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -53,14 +53,26 @@
         <p>
             Role: {{ user.role }}
         </p>
+        <p>
+            Satus: {{ user.status }}
+        </p>
+        <p>
 
+            <a href="/admin/blacklist_user/{{ user.id }}"
+            class="btn btn-danger">
+                Blacklist
+        </a>
+    </p> 
+    
     </div>
+    
 
     {% endfor %}
-
-    <a href="/admin_dashboard" class="btn btn-secondary mt-4">
-        Back to Dashboard
-    </a>
+    <div>
+        <a href="/admin_dashboard" class="btn btn-secondary mt-4">
+            Back to Dashboard
+        </a>
+    </div>
 
 </div>
 
