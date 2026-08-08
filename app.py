@@ -36,6 +36,9 @@ def home():
 
         if user and user.password == password:
 
+            if user.status == "Blacklisted":
+                return "Your account has been blacklisted."
+
             session["user_id"] = user.id
             session["role"] = user.role
 
@@ -43,6 +46,21 @@ def home():
                 return redirect(url_for("admin_dashboard"))
 
             return redirect(url_for("dashboard"))
+
+        staff = Staff.query.filter_by(email=email).first()
+
+        if staff and staff.password == password:
+
+            if staff.status == "Pending":
+                return "Your account is waiting for Admin approval."
+
+            if staff.status == "Blacklisted":
+                return "Your account has been blacklisted."
+
+            session["user_id"] = staff.id
+            session["role"] = "Staff"
+
+            return redirect(url_for("staff_dashboard"))
 
     return render_template("login.html")
 
@@ -177,10 +195,8 @@ def my_bookings():
         user_id=session["user_id"]
     ).all()
 
-    return render_template(
-        "my_bookings.html",
-        bookings=user_bookings
-    )
+    return render_template("my_bookings.html", bookings=user_bookings)
+
 @app.route("/cancel_booking/<int:booking_id>")
 def cancel_booking(booking_id):
 
