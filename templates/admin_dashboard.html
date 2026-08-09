@@ -15,32 +15,105 @@
 
 <div class="container mt-5">
 
-    <h1 class="text-center">
-        Admin Dashboard
-    </h1>
 
-    <h3 class="text-center mt-4">
-        Welcome, Admin!
-    </h3>
+    <div class="text-center mb-5">
 
-    <a href="/admin/treks" class="btn btn-primary">
-        Manage Treks
-    </a>
+        <h1>Admin Dashboard</h1>
 
-    <a href="/admin/users" class="btn btn-primary">
-        View Users
-    </a>
-    
-    <a href="/admin/staff" class="btn btn-primary">
-        Manage Staff
-    </a>
+        <p class="text-muted">
+            Manage treks, staff, and users from one place.
+        </p>
 
-    <a href="{{ url_for('logout') }}"class="btn btn-danger mt-3">
-        Logout
-    </a>
+    </div>
+
+    <div class="card p-4 text-center mb-5">
+
+        <h3>
+            Welcome, Admin!
+        </h3>
+
+        <p class="text-muted mb-0">
+            Select an option below to manage the trekking system.
+        </p>
+
+    </div>
+
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card p-4 text-center h-100">
+
+                <h4>Manage Treks</h4>
+
+                <p class="text-muted">
+                    Add, edit, delete and assign staff to treks.
+                </p>
+
+                <a href="/admin/treks"
+                   class="btn btn-primary mt-auto">
+                    Manage Treks
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card p-4 text-center h-100">
+
+                <h4>Manage Users</h4>
+
+                <p class="text-muted">
+                    View, search, blacklist and unblock users.
+                </p>
+
+                <a href="/admin/users"
+                   class="btn btn-primary mt-auto">
+                    View Users
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card p-4 text-center h-100">
+
+                <h4>Manage Staff</h4>
+
+                <p class="text-muted">
+                    Approve, manage, blacklist and assign staff.
+                </p>
+
+                <a href="/admin/staff"
+                   class="btn btn-primary mt-auto">
+                    Manage Staff
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="text-center mt-5 mb-5">
+
+        <a href="{{ url_for('logout') }}"
+           class="btn btn-danger">
+            Logout
+        </a>
+
+    </div>
 
 </div>
-
   
 </body>
 

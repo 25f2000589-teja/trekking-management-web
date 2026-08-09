@@ -14,67 +14,123 @@
 </head>
 
 <body>
-  <a href="{{ url_for('dashboard') }}"
-   class="btn btn-secondary mb-3">
-    ← Back to Dashboard
-</a>
+  
+            <div class="container mt-5">
 
-<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1>My Bookings</h1>
+        <p class="text-muted">
+            View and manage your trekking bookings.
+        </p>
+    </div>
 
-    <h1 class="text-center">
-        My Bookings
-    </h1>
 
     {% if bookings %}
 
-        {% for booking in bookings %}
+        <div class="row">
 
-        <div class="card p-4 mt-4">
+            {% for booking in bookings %}
 
-            <h4>Booking #{{ booking.id }}</h4>
+                <div class="col-md-6 mb-4">
 
-            <p>
-                <strong>Trek ID:</strong>
-                {{ booking.trek_id }}
-            </p>
+                    <div class="card p-4 h-100">
 
-            <p>
-                <strong>Booking Date:</strong>
-                {{ booking.booking_date }}
-            </p>
+                        <div class="d-flex justify-content-between
+                                    align-items-center mb-3">
 
-            <p>
-                <strong>Status:</strong>
-                {{ booking.status }}
-            </p>
+                            <h4 class="mb-0">
+                                Booking #{{ booking.id }}
+                            </h4>
 
-            {% if booking.status == "Booked" %}
+                            {% if booking.status == "Booked" %}
 
-            <a href="/cancel_booking/{{ booking.id }}"
-               class="btn btn-danger">
-                Cancel Booking
-            </a>
+                                <span class="status-badge status-open">
+                                    Booked
+                                </span>
 
-            {% endif %}
+                            {% elif booking.status == "Cancelled" %}
+
+                                <span class="status-badge status-closed">
+                                    Cancelled
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge">
+                                    {{ booking.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <p>
+                            <strong>Trek ID:</strong>
+                            {{ booking.trek_id }}
+                        </p>
+
+                        <p>
+                            <strong>Booking Date:</strong>
+                            {{ booking.booking_date }}
+                        </p>
+
+
+                        {% if booking.status == "Booked" %}
+
+                            <a href="/cancel_booking/{{ booking.id }}"
+                               class="btn btn-danger mt-2">
+                                Cancel Booking
+                            </a>
+
+                        {% elif booking.status == "Cancelled" %}
+
+                            <button class="btn btn-secondary mt-2"
+                                    disabled>
+                                Booking Cancelled
+                            </button>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
 
         </div>
 
-        {% endfor %}
 
     {% else %}
 
-        <p class="text-center mt-4">
-            You have no bookings yet.
-        </p>
+        <div class="card p-5 text-center">
+
+            <h4>No Bookings Yet</h4>
+
+            <p class="text-muted mt-2">
+                You haven't booked any treks yet.
+            </p>
+
+            <a href="/treks"
+               class="btn btn-success mt-3">
+                🥾 Explore Treks
+            </a>
+
+        </div>
 
     {% endif %}
 
-    <a href="/dashboard" class="btn btn-secondary mt-4">
-        Back to Dashboard
-    </a>
+
+    <div class="mt-3">
+
+        <a href="/dashboard"
+           class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
 
 </div>
-
 </body>
 
 </html>

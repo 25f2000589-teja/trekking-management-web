@@ -15,29 +15,38 @@
 
 <body>
 
-<div class="container mt-4">
+<div class="container mt-5">
 
-    <h1 class="text-center">
-        Trekking Management Dashboard
-    </h1>
+    <div class="text-center mb-5">
+        <h1>Trekking Management</h1>
+        <p class="text-muted">
+            Plan your next adventure and manage your trekking bookings.
+        </p>
+    </div>
 
-    <div class="card p-4 mt-4">
+    <div class="card p-4 mx-auto dashboard-card">
 
-        <h3>
-            Welcome!
+        <h3 class="text-center">
+            Welcome, Trekker!!!
         </h3>
 
+        <p class="text-center text-muted">
+            What would you like to do?
+        </p>
+
         <div class="d-grid gap-3 mt-4">
-            <a href="/my_bookings" class="btn btn-primary">
+
+            <a href="/treks" class="btn btn-primary btn-lg">
+                Explore Treks
+            </a>
+
+            <a href="/my_bookings"
+               class="btn btn-outline-success btn-lg">
                 My Bookings
             </a>
 
-            <a href="/treks" class="btn btn-outline-success">
-                View Treks
-            </a>
-
             <a href="{{ url_for('logout') }}"
-            class="btn btn-danger mt-3">
+               class="btn btn-danger mt-3">
                 Logout
             </a>
 
@@ -46,7 +55,6 @@
     </div>
 
 </div>
-
 
 </body>
 

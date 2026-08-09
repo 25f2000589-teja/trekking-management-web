@@ -15,80 +15,156 @@
 
 <body>
 
-    <a href="{{ url_for('admin_dashboard') }}"
-   class="btn btn-secondary mb-3">
-    ← Back to Dashboard
-</a>
+    <div class="container mt-5">
 
-<div class="container mt-4">
 
-    <h1 class="text-center">
-        Users
-    </h1>
-    <form method="GET" class="mb-4">
+    <div class="text-center mb-5">
 
-        <div class="input-group">
+        <h1>Manage Users</h1>
 
-            <input
-                type="text"
-                name="search"
-                class="form-control"
-                placeholder="Search by name or ID">
+        <p class="text-muted">
+            View, search and manage registered trekkers.
+        </p>
 
-            <button type="submit" class="btn btn-primary">
-                Search
-            </button>
+    </div>
+
+
+    <div class="card p-3 mb-4">
+
+        <form method="GET">
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by name or ID"
+                    value="{{ request.args.get('search', '') }}">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    {% if users %}
+
+        <div class="row">
+
+            {% for user in users %}
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card p-4 h-100">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-start">
+
+                            <h4 class="mb-0">
+                                {{ user.name }}
+                            </h4>
+
+                            {% if user.status == "Blacklisted" %}
+
+                                <span class="status-badge status-blacklisted">
+                                    Blacklisted
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-approved">
+                                    Active
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <p>
+                            <strong>User ID:</strong>
+                            {{ user.id }}
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            {{ user.email }}
+                        </p>
+
+                        <p>
+                            <strong>Role:</strong>
+                            {{ user.role }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ user.status }}
+                        </p>
+
+
+                       
+
+                        {% if user.status == "Blacklisted" %}
+
+                            <a href="{{ url_for('unblacklist_user',
+                                               user_id=user.id) }}"
+                               class="btn btn-success mt-2">
+                                Unblacklist
+                            </a>
+
+                        {% else %}
+
+                            <a href="{{ url_for('blacklist_user',
+                                               user_id=user.id) }}"
+                               class="btn btn-danger mt-2">
+                                Blacklist
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
 
         </div>
 
-    </form>
-    {% for user in users %}
+    {% else %}
 
-    <div class="card p-3 mt-3">
+        <div class="card p-5 text-center">
 
-        <h5>{{ user.name }}</h5>
+            <h4>No Users Found</h4>
 
-        <p>
-            User ID: {{ user.id }}
-        </p>
-        <p>
-            Email: {{ user.email }}
-        </p>
+            <p class="text-muted mb-0">
+                No users match your search.
+            </p>
 
-        <p>
-            Role: {{ user.role }}
-        </p>
-        <p>
-            Satus: {{ user.status }}
-        </p>
-        {% if user.status == "Blacklisted" %}
+        </div>
 
-    <a href="{{ url_for('unblacklist_user', user_id=user.id) }}"
-       class="btn btn-success">
-        Unblacklist
-    </a>
+    {% endif %}
 
-{% else %}
 
-    <a href="{{ url_for('blacklist_user', user_id=user.id) }}"
-       class="btn btn-danger">
-        Blacklist
-    </a>
+    <div class="mt-3 mb-5">
 
-{% endif %}
-    
-    </div>
-    
-
-    {% endfor %}
-    <div>
-        <a href="/admin_dashboard" class="btn btn-secondary mt-4">
-            Back to Dashboard
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="btn btn-secondary">
+            ← Back to Dashboard
         </a>
+
     </div>
 
 </div>
-
 </body>
 
 </html>

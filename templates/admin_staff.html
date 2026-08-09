@@ -14,112 +14,212 @@
 </head>
 
 <body>
-<a href="{{ url_for('admin_dashboard') }}"
-   class="btn btn-secondary mb-3">
-    ← Back to Dashboard
-</a>
-<div class="container mt-4">
+<div class="container mt-5">
 
-    <h1 class="text-center">
-        Manage Staff
-    </h1>
 
-    {% for staff in staff_members %}
+    <div class="text-center mb-5">
 
-    <div class="card p-3 mt-3">
+        <h1>Manage Staff</h1>
 
-        <h5>{{ staff.name }}</h5>
-
-        <p>Staff ID: {{ staff.id }}</p>
-
-        <p>Email: {{ staff.email }}</p>
-
-        <p>Contact: {{ staff.contact }}</p>
-
-        <p>Status: {{ staff.status }}</p>
-        <p>
-            {% if staff.status == "Pending" %}
-
-                <a href="/admin/approve_staff/{{ staff.id }}"
-                class="btn btn-success">
-                    Approve
-                </a>
-            {% endif %}
+        <p class="text-muted">
+            Approve, manage and control trekking staff accounts.
         </p>
-        <p>
-            {% if staff.status != "Blacklisted" %}
-                <a href="/admin/blacklist_staff/{{ staff.id }}"
-                   class="btn btn-danger">
-                    Blacklist
-                </a>
-            {% endif %}
-        </p>
-        <p>
-            {% if staff.status == "Blacklisted" %}
-                <a href="/admin/unblacklist_staff/{{ staff.id }}"
-                   class="btn btn-danger">
-                    UnBlacklist
-                </a>
-            {% endif %}
-        </p>
+
     </div>
 
-    {% endfor %}
 
-    <h3>Pending Staff</h3>
+    <div class="mb-4">
 
-{% for staff in pending_staff %}
+        <h3>Pending Approvals</h3>
 
-<div class="card p-3 mt-3">
+        <p class="text-muted">
+            Staff members waiting for Admin approval.
+        </p>
 
-    <h5>{{ staff.name }}</h5>
+    </div>
 
-    <p>Email: {{ staff.email }}</p>
-    <p>Contact: {{ staff.contact }}</p>
-    <p>Status: {{ staff.status }}</p>
 
-    {% if staff.status == "Pending" %}
+    {% if pending_staff %}
 
-    <a href="{{ url_for('approve_staff', staff_id=staff.id) }}"
-       class="btn btn-success">
-        Approve
-    </a>
+        <div class="row">
 
-    <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
-       class="btn btn-danger">
-        Blacklist
-    </a>
+            {% for staff in pending_staff %}
 
-{% elif staff.status == "Blacklisted" %}
+                <div class="col-md-6 mb-4">
 
-    <a href="{{ url_for('unblacklist_staff', staff_id=staff.id) }}"
-       class="btn btn-success">
-        Unblacklist
-    </a>
+                    <div class="card p-4 h-100">
 
-{% elif staff.status == "Approved" %}
+                        <div class="d-flex justify-content-between
+                                    align-items-start">
 
-    <a href="{{ url_for('blacklist_staff', staff_id=staff.id) }}"
-       class="btn btn-danger">
-        Blacklist
-    </a>
+                            <h4 class="mb-0">
+                                {{ staff.name }}
+                            </h4>
 
-{% endif %}
+                            <span class="status-badge status-pending">
+                                Pending
+                            </span>
+
+                        </div>
+
+                        <hr>
+
+                        <p>
+                            <strong>Staff ID:</strong>
+                            {{ staff.id }}
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            {{ staff.email }}
+                        </p>
+
+                        <p>
+                            <strong>Contact:</strong>
+                            {{ staff.contact }}
+                        </p>
+
+                        <a href="{{ url_for('approve_staff',
+                                           staff_id=staff.id) }}"
+                           class="btn btn-success mt-2">
+                            Approve Staff
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card p-4 text-center mb-5">
+
+            <p class="text-muted mb-0">
+                No staff members are waiting for approval.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <hr class="my-5">
+
+
+    <div class="mb-4">
+
+        <h3>Staff Management</h3>
+
+        <p class="text-muted">
+            Manage approved and blacklisted staff members.
+        </p>
+
+    </div>
+
+
+    {% if staff_members %}
+
+        <div class="row">
+
+            {% for staff in staff_members %}
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card p-4 h-100">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-start">
+
+                            <h4 class="mb-0">
+                                {{ staff.name }}
+                            </h4>
+
+                            {% if staff.status == "Approved" %}
+
+                                <span class="status-badge status-approved">
+                                    Approved
+                                </span>
+
+                            {% elif staff.status == "Blacklisted" %}
+
+                                <span class="status-badge status-blacklisted">
+                                    Blacklisted
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <hr>
+
+                        <p>
+                            <strong>Staff ID:</strong>
+                            {{ staff.id }}
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            {{ staff.email }}
+                        </p>
+
+                        <p>
+                            <strong>Contact:</strong>
+                            {{ staff.contact }}
+                        </p>
+
+
+                        {% if staff.status == "Approved" %}
+
+                            <a href="{{ url_for('blacklist_staff',
+                                               staff_id=staff.id) }}"
+                               class="btn btn-danger mt-2">
+                                Blacklist
+                            </a>
+
+                        {% elif staff.status == "Blacklisted" %}
+
+                            <a href="{{ url_for('unblacklist_staff',
+                                               staff_id=staff.id) }}"
+                               class="btn btn-success mt-2">
+                                Unblacklist
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card p-4 text-center">
+
+            <p class="text-muted mb-0">
+                No approved or blacklisted staff members.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="mt-3 mb-5">
+
+        <a href="/admin_dashboard"
+           class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
 
 </div>
-
-{% else %}
-
-<p>No pending staff registrations.</p>
-
-{% endfor %}
-
-    <a href="/admin_dashboard" class="btn btn-secondary mt-4">
-        Back to Dashboard
-    </a>
-
-</div>
-
 </body>
 
 </html>

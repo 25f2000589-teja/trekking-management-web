@@ -138,6 +138,9 @@ def add_trek():
 @app.route("/treks")
 def treks():
 
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
     search = request.args.get("search", "")
     difficulty = request.args.get("difficulty", "")
     status = request.args.get("status", "")
@@ -158,7 +161,13 @@ def treks():
 
     all_treks = query.all()
 
-    return render_template("treks.html",treks=all_treks)
+    user_bookings = Booking.query.filter_by(
+        user_id=session["user_id"]
+    ).all()
+
+    booked_trek_ids = [booking.trek_id for booking in user_bookings]
+
+    return render_template("treks.html",treks=all_treks,booked_trek_ids=booked_trek_ids)
 
 @app.route("/book/<int:trek_id>")
 def book_trek(trek_id):
@@ -338,9 +347,9 @@ def admin_staff():
     if session.get("role") != "Admin":
         return "Access Denied"
 
-    pending_staff = Staff.query.filter_by(status="Pending").all()
+    staff_members = Staff.query.filter(Staff.status.in_(["Approved", "Blacklisted"])).all()
 
-    staff_members = Staff.query.all()
+    pending_staff = Staff.query.filter_by(status="Pending").all()
 
     return render_template("admin_staff.html",treks=treks,pending_staff=pending_staff,staff_members=staff_members)
 

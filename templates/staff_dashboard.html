@@ -14,108 +14,237 @@
 </head>
 
 <body>
+<div class="container mt-5">
 
-    <div class="container mt-5">
 
-        <h1 class="text-center">
-            Trekking Management
-        </h1>
+    <div class="text-center mb-5">
 
-        <div class="card p-4 mt-5">
+        <h1>Trekking Management</h1>
 
-            <h2>Welcome, {{ staff.name }}!</h2>
+        <p class="text-muted">
+            Staff Dashboard
+        </p>
 
-            <p>Staff ID: {{ staff.id }}</p>
+    </div>
 
-            <p>Email: {{ staff.email }}</p>
 
-            <p>Contact: {{ staff.contact }}</p>
+    <!-- Staff Profile -->
 
-            <p>Status: {{ staff.status }}</p>
+    <div class="card p-4 mb-5">
 
-        </div>
-        <hr>
+        <div class="d-flex justify-content-between
+                    align-items-center mb-3">
 
-            <h3 class="mt-4">My Assigned Treks</h3>
+            <h2 class="mb-0">
+                Welcome, {{ staff.name }}!
+            </h2>
 
-            {% if assigned_treks %}
+            {% if staff.status == "Approved" %}
 
-                {% for trek in assigned_treks %}
-
-                <div class="card p-3 mb-3">
-
-    <h5>{{ trek.trek_name }}</h5>
-
-    <p>Location: {{ trek.location }}</p>
-    <p>Difficulty: {{ trek.difficulty }}</p>
-
-    <form method="POST"
-          action="{{ url_for('staff_update_trek', trek_id=trek.id) }}">
-
-        <div class="mb-3">
-            <label class="form-label">
-                Available Slots
-            </label>
-
-            <input type="number"
-                   name="available_slots"
-                   class="form-control"
-                   value="{{ trek.available_slots }}"
-                   min="0"
-                   required>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">
-                Trek Status
-            </label>
-
-            <select name="status" class="form-select">
-
-                <option value="Open"
-                    {% if trek.status == "Open" %}selected{% endif %}>
-                    Open
-                </option>
-
-                <option value="Closed"
-                    {% if trek.status == "Closed" %}selected{% endif %}>
-                    Closed
-                </option>
-
-            </select>
-        </div>
-
-            <button type="submit" class="btn btn-primary">
-        Update Trek
-    </button>
-
-</form>
-
-<a href="{{ url_for('staff_trekkers', trek_id=trek.id) }}"
-   class="btn btn-info mt-2">
-    View Registered Trekkers
-</a>
-</div>
-
-            {% endfor %}
+                <span class="status-badge status-approved">
+                    Approved
+                </span>
 
             {% else %}
 
-                <p class="text-muted">
-                    You haven't chosen a trek yet.
-                </p>
+                <span class="status-badge">
+                    {{ staff.status }}
+                </span>
 
             {% endif %}
 
+        </div>
 
-        <hr>
-                <a href="{{ url_for('logout') }}"
-   class="btn btn-danger mt-3">
-    Logout
-</a>
-        
+        <div class="row">
+
+            <div class="col-md-6">
+                <p>
+                    <strong>Staff ID:</strong>
+                    {{ staff.id }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ staff.email }}
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <p>
+                    <strong>Contact:</strong>
+                    {{ staff.contact }}
+                </p>
+            </div>
+
+        </div>
 
     </div>
+
+
+    <!-- Assigned Treks -->
+
+    <div class="mb-4">
+
+        <h3>
+            My Assigned Treks
+        </h3>
+
+        <p class="text-muted">
+            Manage the treks assigned to you by the Admin.
+        </p>
+
+    </div>
+
+
+    {% if assigned_treks %}
+
+        <div class="row">
+
+            {% for trek in assigned_treks %}
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card p-4 h-100">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-start mb-3">
+
+                            <h4 class="mb-0">
+                                {{ trek.trek_name }}
+                            </h4>
+
+                            {% if trek.status == "Open" %}
+
+                                <span class="status-badge status-open">
+                                    Open
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-closed">
+                                    Closed
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ trek.location }}
+                        </p>
+
+                        <p>
+                            <strong>Difficulty:</strong>
+                            {{ trek.difficulty }}
+                        </p>
+
+
+                        <hr>
+
+
+
+                        <form method="POST"
+                              action="{{ url_for('staff_update_trek',
+                                                trek_id=trek.id) }}">
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Available Slots
+                                </label>
+
+                                <input type="number"
+                                       name="available_slots"
+                                       class="form-control"
+                                       value="{{ trek.available_slots }}"
+                                       min="0"
+                                       required>
+
+                            </div>
+
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Trek Status
+                                </label>
+
+                                <select name="status"
+                                        class="form-select">
+
+                                    <option value="Open"
+                                        {% if trek.status == "Open" %}
+                                            selected
+                                        {% endif %}>
+                                        Open
+                                    </option>
+
+                                    <option value="Closed"
+                                        {% if trek.status == "Closed" %}
+                                            selected
+                                        {% endif %}>
+                                        Closed
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+                                Update Trek
+                            </button>
+
+                        </form>
+
+
+          
+
+                        <a href="{{ url_for('staff_trekkers',
+                                           trek_id=trek.id) }}"
+                           class="btn btn-outline-success w-100 mt-2">
+                            View Registered Trekkers
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <div class="card p-5 text-center">
+
+            <h4>No Treks Assigned</h4>
+
+            <p class="text-muted mt-2">
+                You haven't been assigned a trek by the Admin yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Logout -->
+
+    <div class="text-center mt-4 mb-5">
+
+        <a href="{{ url_for('logout') }}"
+           class="btn btn-danger">
+            Logout
+        </a>
+
+    </div>
+
+</div>
     
 </body>
 
