@@ -31,15 +31,13 @@
             <a href="/my_bookings" class="btn btn-primary">
                 My Bookings
             </a>
-            <a href="/add_trek" class="btn btn-success">
-                Add Trek
-            </a>
 
             <a href="/treks" class="btn btn-outline-success">
                 View Treks
             </a>
 
-            <a href="/" class="btn btn-danger">
+            <a href="{{ url_for('logout') }}"
+            class="btn btn-danger mt-3">
                 Logout
             </a>
 

@@ -509,5 +509,12 @@ def staff_trekkers(trek_id):
 
     return render_template("staff_trekkers.html",trek=trek,users=users)
 
+@app.route("/logout")
+def logout():
+
+    session.clear()
+
+    return redirect(url_for("home"))
+
 if __name__ == "__main__":
     app.run(debug=True)
