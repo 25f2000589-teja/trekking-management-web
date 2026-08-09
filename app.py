@@ -37,7 +37,7 @@ def home():
         if user and user.password == password:
 
             if user.status == "Blacklisted":
-                return "Your account has been blacklisted."
+                return render_template("user_blacklisted.html")
 
             session["user_id"] = user.id
             session["role"] = user.role
