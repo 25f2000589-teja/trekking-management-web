@@ -170,10 +170,16 @@ def book_trek(trek_id):
         return "You have already booked this trek."
 
     if trek.status != "Open":
-        return "This trek is not available for booking."
+        return render_template(
+        "trek_unavailable.html",
+        message="This trek is currently closed for booking."
+        )
 
     if trek.available_slots <= 0:
-        return "Sorry, this trek is full."
+        return render_template(
+        "trek_unavailable.html",
+        message="Sorry, this trek is currently full."
+        )
 
     booking = Booking(
         user_id=session["user_id"],
