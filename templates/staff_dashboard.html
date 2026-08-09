@@ -85,12 +85,16 @@
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            Update Trek
-        </button>
+            <button type="submit" class="btn btn-primary">
+        Update Trek
+    </button>
 
-    </form>
+</form>
 
+<a href="{{ url_for('staff_trekkers', trek_id=trek.id) }}"
+   class="btn btn-info mt-2">
+    View Registered Trekkers
+</a>
 </div>
 
             {% endfor %}

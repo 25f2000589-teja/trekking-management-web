@@ -478,5 +478,36 @@ def assign_staff(trek_id):
     db.session.commit()
 
     return redirect(url_for("admin_treks"))
+
+@app.route("/staff/trekkers/<int:trek_id>")
+def staff_trekkers(trek_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Staff":
+        return "Access Denied"
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    # Staff can only view trekkers for their assigned trek
+    if trek.assigned_staff_id != session["user_id"]:
+        return "Access Denied"
+
+    bookings = Booking.query.filter_by(
+        trek_id=trek.id,
+        status="Booked"
+    ).all()
+
+    users = []
+
+    for booking in bookings:
+        user = User.query.get(booking.user_id)
+
+        if user:
+            users.append(user)
+
+    return render_template("staff_trekkers.html",trek=trek,users=users)
+
 if __name__ == "__main__":
     app.run(debug=True)
