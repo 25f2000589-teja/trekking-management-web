@@ -433,6 +433,27 @@ def staff_dashboard():
 
     return render_template("staff_dashboard.html", staff=staff, assigned_treks=assigned_treks)
 
+@app.route("/staff/update_trek/<int:trek_id>", methods=["POST"])
+def staff_update_trek(trek_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("home"))
+
+    if session.get("role") != "Staff":
+        return "Access Denied"
+
+    trek = Trek.query.get_or_404(trek_id)
+
+    if trek.assigned_staff_id != session["user_id"]:
+        return "Access Denied"
+
+    trek.available_slots = int(request.form["available_slots"])
+    trek.status = request.form["status"]
+
+    db.session.commit()
+
+    return redirect(url_for("staff_dashboard"))
+
 @app.route("/admin/assign_staff/<int:trek_id>", methods=["POST"])
 def assign_staff(trek_id):
 
